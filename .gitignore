@@ -1,0 +1,15 @@
+# fichiers generes par premake / la compilation
+*.make
+Makefile
+*.cbp
+*.layout
+*.depend
+obj/
+*.o
+
+# images du dossier de depart du cours, non utilisees par le TP (et lourdes)
+data/textures_animes/*
+!data/textures_animes/oiseau.png
+
+# python
+__pycache__/
