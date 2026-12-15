@@ -94,7 +94,8 @@ public:
     bool init()
     {
         // camera
-        camera.lookat(Point(0, 2, 0), 500);
+        camera.lookat(Point(0, 2, 0), 500); // 500 : regle aussi le plan "far", assez loin pour le ciel (cube de 400)
+        camera.move(91);                    // puis on rapproche la camera a 45 (500 * 0.09) : vue d'ensemble du terrain
         camera.projection(window_width(), window_height(), 45);
 
         // creation des objets du viewer
@@ -148,7 +149,7 @@ public:
         {
             clear_key_state('w');
             wireframe = (wireframe + 1) % 3;
-            params.wireframe(wireframe == 0);
+            params.wireframe(wireframe == 1); // 0 : normal, 1 : aretes par dessus, 2 : fil de fer seul
         }
         if (wireframe == 2)
             glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);

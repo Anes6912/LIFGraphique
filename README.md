@@ -23,7 +23,7 @@ make lifgraphique
 Sous Linux, il faut SDL2 (`sudo apt install libsdl2-dev`) et premake5 (cf. la documentation de gKit2light).
 Le programme se lance depuis le dossier `gkit2light` : il y lit `data/` (textures, modèles) et `lifgraphique/data/`.
 
-La caméra démarre très loin : zoomer avec la molette. Clic gauche = tourner, clic droit = déplacer.
+La caméra démarre en vue d'ensemble du terrain ; molette = zoom. Clic gauche = tourner, clic droit = déplacer.
 Touches utiles : `n` normales, `w` fil de fer, `f` faces cachées, `a` cacher la grille, `z` afficher la trajectoire,
 `1` `2` `3` `4` étapes de l'animation (partie 6).
 
@@ -134,7 +134,7 @@ Image en croix `data/cubemap/skybox.png` (4 colonnes × 3 lignes) :
   la case pour ne pas mélanger avec le fond blanc. Entre les 4 faces du milieu (côte à côte dans l'image), aucune marge :
   sinon l'image saute de quelques pixels à chaque arête.
 - **Placement** : `Translation(position de la caméra) * Scale(400)`. Le cube suit la caméra, qui est donc toujours en son
-  centre : le ciel paraît infiniment loin et on ne sort jamais du cube, même en dézoomant (la caméra démarre à 500).
+  centre : le ciel paraît infiniment loin et on ne sort jamais du cube, même en dézoomant. Il est dessiné sans écrire dans le z-buffer (`glDepthMask(GL_FALSE)`) : il reste toujours derrière la scène, même quand le terrain est plus loin que ses faces.
   Le cube entoure largement le terrain (40) et reste avant le plan *far* de la caméra.
 
 ## Partie 6 : animation (`update`, `transformation_sur_courbe`)

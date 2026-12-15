@@ -702,7 +702,11 @@ void SceneEtudiant::draw_cubemap(const Transform &T, unsigned int tex, DrawParam
     // composante z de la normale (repere camera) : avec les normales vers le centre et la camera au
     // centre du cube, cela vaut ~1 au milieu de l'ecran (un peu moins dans les coins).
     gl.shading(false);
+    // le ciel est dessine sans ecrire dans le z-buffer : il reste toujours derriere la scene,
+    // meme quand le terrain est plus loin que les faces du cube (camera tres eloignee).
+    glDepthMask(GL_FALSE);
     gl.draw(cubemap);
+    glDepthMask(GL_TRUE);
     gl.shading(true);
 }
 
