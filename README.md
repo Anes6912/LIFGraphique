@@ -7,30 +7,6 @@ TP de l'UE « Introduction à l'Informatique Graphique » (Université Lyon 1), 
 
 Le travail se trouve dans `SceneEtudiant.h` et `SceneEtudiant.cpp`, plus les textures de `data/textures/`.
 
-## Compiler et lancer
-
-Ce dépôt est le dossier `lifgraphique` du TP : il se place dans gKit2light, qui n'est pas inclus ici.
-
-```bash
-git clone https://forge.univ-lyon1.fr/Alexandre.Meyer/gkit2light
-cd gkit2light
-git clone https://github.com/SofianeGh/LIFGraphique.git lifgraphique
-premake5 gmake          # une seule fois
-make lifgraphique
-./bin/lifgraphique
-```
-
-Sous Linux, il faut SDL2 (`sudo apt install libsdl2-dev`) et premake5 (cf. la documentation de gKit2light).
-Le programme se lance depuis le dossier `gkit2light` : il y lit `data/` (textures, modèles) et `lifgraphique/data/`.
-
-La caméra démarre en vue d'ensemble du terrain ; molette = zoom. Clic gauche = tourner, clic droit = déplacer.
-Touches utiles : `n` normales, `w` fil de fer, `f` faces cachées, `a` cacher la grille, `z` afficher la trajectoire,
-`1` `2` `3` `4` étapes de l'animation (partie 6).
-
-Captures (`captures/`) : `formes*.png`, `avion*.png` et `vue_ensemble.png` montrent les parties 1 et 2 seules ;
-`terrain_*.png` la scène complète ; `cubemap_debug_*.png` le cubemap avec l'image de test `cubemap_debug.png` ;
-`anim_*.png` l'animation ; `monde_*.png` le monde virtuel (partie 7).
-
 ## Partie 1 : formes de base
 
 Toutes les formes sont centrées à l'origine et de taille unitaire, comme le cube fourni (`data/cube.obj`) :
